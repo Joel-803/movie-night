@@ -1,7 +1,7 @@
 
 
 
-
+// Stores all movie information used throughout the page
 const movies = [
     // ACTION
     {
@@ -103,6 +103,7 @@ const movies = [
         description: "A group of explorers ventures into the catacombs beneath Paris and encounters increasingly terrifying phenomena.",
         image: "images/As-Above-So-Below-poster.jpg",
     },
+
     {
         title: "30 Days of Night",
         genre: "horror",
@@ -177,7 +178,7 @@ const movies = [
         image: "images/no-country-for-old-men-poster.webp",
     },
 
-     {
+    {
         title: "Se7en",
         genre: "drama",
         year: 1995,
@@ -186,7 +187,7 @@ const movies = [
         image: "images/se7en-poster.webp",
     },
 
-     {
+    {
         title: "Brokeback Mountain",
         genre: "drama",
         year: 2005,
@@ -195,7 +196,7 @@ const movies = [
         image: "images/brokeback-mountain-poster.webp",
     },
 
-     {
+    {
         title: "Dances with Wolves",
         genre: "drama",
         year: 1990,
@@ -204,7 +205,7 @@ const movies = [
         image: "images/dances-with-wolves-poster.webp",
     },
 
-     {
+    {
         title: "Rocky",
         genre: "drama",
         year: 1976,
@@ -213,7 +214,7 @@ const movies = [
         image: "images/rocky-poster.webp",
     },
 
-     {
+    {
         title: "Gone Girl",
         genre: "drama",
         year: 2014,
@@ -223,7 +224,6 @@ const movies = [
     },
 
     // COMEDY
-
     {
         title: "Friday",
         genre: "comedy",
@@ -277,9 +277,10 @@ const movies = [
         description: "A teenage girl disguises herself as her twin brother to join a boys' soccer team and prove her abilities.",
         image: "images/she's-the-man-poster.webp",
     },
-]    
+]
 
 
+// Creates the information and poster for the featured movie
 const featuredInfo = document.createElement("div");
 featuredInfo.classList.add("featured-info");
 
@@ -316,11 +317,14 @@ poster.alt = movies[0].title + "poster";
 poster.classList.add("movie-poster");
 
 featuredMovie.appendChild(featuredInfo);
-
 featuredMovie.appendChild(poster);
 
+
+// Gets the container where all genre sections will be displayed
 const movieResults = document.getElementById("movie-results");
 
+
+// Creates the Action section and its carousel controls
 const actionSection = document.createElement("div");
 actionSection.classList.add("genre-section");
 actionSection.id = "action";
@@ -331,7 +335,7 @@ actionTitle.textContent = "ACTION";
 actionSection.appendChild(actionTitle);
 
 const actionRow = document.createElement("div");
-actionRow.classList.add("movie-row");      
+actionRow.classList.add("movie-row");
 
 actionSection.appendChild(actionRow);
 
@@ -345,6 +349,8 @@ actionPrevious.classList.add("carousel-button", "previous-button");
 actionPrevious.textContent = "<";
 actionSection.appendChild(actionPrevious);
 
+
+// Creates the Horror section and its carousel controls
 const horrorSection = document.createElement("div");
 horrorSection.classList.add("genre-section");
 horrorSection.id = "horror";
@@ -355,7 +361,7 @@ horrorTitle.textContent = "HORROR";
 horrorSection.appendChild(horrorTitle);
 
 const horrorRow = document.createElement("div");
-horrorRow.classList.add("movie-row");      
+horrorRow.classList.add("movie-row");
 
 horrorSection.appendChild(horrorRow);
 
@@ -364,11 +370,13 @@ horrorNext.classList.add("carousel-button", "next-button");
 horrorNext.textContent = ">";
 horrorSection.appendChild(horrorNext);
 
-horrorPrevious = createCarouselButton ("<", "previous-button");
+horrorPrevious = createCarouselButton("<", "previous-button");
 horrorSection.appendChild(horrorPrevious);
 
 setupCarousel(horrorNext, horrorPrevious, horrorRow);
 
+
+// Creates the Crime section and its carousel controls
 const crimeSection = document.createElement("div");
 crimeSection.classList.add("genre-section");
 crimeSection.id = "crime";
@@ -379,7 +387,7 @@ crimeTitle.textContent = "CRIME";
 crimeSection.appendChild(crimeTitle);
 
 const crimeRow = document.createElement("div");
-crimeRow.classList.add("movie-row");      
+crimeRow.classList.add("movie-row");
 
 crimeSection.appendChild(crimeRow);
 
@@ -388,11 +396,13 @@ crimeNext.classList.add("carousel-button", "next-button");
 crimeNext.textContent = ">";
 crimeSection.appendChild(crimeNext);
 
-crimePrevious = createCarouselButton ("<", "previous-button");
+crimePrevious = createCarouselButton("<", "previous-button");
 crimeSection.appendChild(crimePrevious);
 
 setupCarousel(crimeNext, crimePrevious, crimeRow);
 
+
+// Creates the Drama section and its carousel controls
 const dramaSection = document.createElement("div");
 dramaSection.classList.add("genre-section");
 dramaSection.id = "drama";
@@ -400,10 +410,10 @@ dramaSection.id = "drama";
 const dramaTitle = document.createElement("h3");
 dramaTitle.textContent = "DRAMA";
 
-dramaSection.appendChild(dramaTitle);  
+dramaSection.appendChild(dramaTitle);
 
 const dramaRow = document.createElement("div");
-dramaRow.classList.add("movie-row");      
+dramaRow.classList.add("movie-row");
 
 dramaSection.appendChild(dramaRow);
 
@@ -412,11 +422,13 @@ dramaNext.classList.add("carousel-button", "next-button");
 dramaNext.textContent = ">";
 dramaSection.appendChild(dramaNext);
 
-dramaPrevious = createCarouselButton ("<", "previous-button");
+dramaPrevious = createCarouselButton("<", "previous-button");
 dramaSection.appendChild(dramaPrevious);
 
 setupCarousel(dramaNext, dramaPrevious, dramaRow);
 
+
+// Creates the Comedy section and its carousel controls
 const comedySection = document.createElement("div");
 comedySection.classList.add("genre-section");
 comedySection.id = "comedy";
@@ -427,7 +439,7 @@ comedyTitle.textContent = "COMEDY";
 comedySection.appendChild(comedyTitle);
 
 const comedyRow = document.createElement("div");
-comedyRow.classList.add("movie-row");      
+comedyRow.classList.add("movie-row");
 
 comedySection.appendChild(comedyRow);
 
@@ -436,12 +448,14 @@ comedyNext.classList.add("carousel-button", "next-button");
 comedyNext.textContent = ">";
 comedySection.appendChild(comedyNext);
 
-comedyPrevious = createCarouselButton ("<", "previous-button");
+comedyPrevious = createCarouselButton("<", "previous-button");
 comedySection.appendChild(comedyPrevious);
 
 setupCarousel(comedyNext, comedyPrevious, comedyRow);
 
-function createCarouselButton (symbol, buttonClass) {
+
+// Creates a reusable previous or next carousel button
+function createCarouselButton(symbol, buttonClass) {
     const button = document.createElement("button");
     button.classList.add("carousel-button", buttonClass);
     button.textContent = symbol;
@@ -449,36 +463,42 @@ function createCarouselButton (symbol, buttonClass) {
     return button;
 };
 
+
+// Adds scrolling behavior to the next and previous carousel buttons
 function setupCarousel(nextButton, previousButton, movieRow) {
-    nextButton.addEventListener("click", function (){
-        movieRow.scrollBy ({
+    nextButton.addEventListener("click", function() {
+        movieRow.scrollBy({
             left: 280,
             behavior: "smooth"
         });
     });
 
-    previousButton.addEventListener("click", function(){
-        movieRow.scrollBy ({
+    previousButton.addEventListener("click", function() {
+        movieRow.scrollBy({
             left: -280,
             behavior: "smooth"
         });
     });
 };
 
-actionNext.addEventListener("click", function () {
+
+// Adds carousel scrolling behavior to the Action buttons
+actionNext.addEventListener("click", function() {
     actionRow.scrollBy({
         left: 280,
         behavior: "smooth"
     });
 });
 
-actionPrevious.addEventListener("click", function () {
+actionPrevious.addEventListener("click", function() {
     actionRow.scrollBy({
-        left:-280,
+        left: -280,
         behavior: "smooth"
     });
 });
 
+
+// Creates a card for every movie in the movies array
 for (let i = 0; i < movies.length; i++) {
     const movieCard = document.createElement("div");
     movieCard.classList.add("movie-card");
@@ -501,9 +521,9 @@ for (let i = 0; i < movies.length; i++) {
 
     const cardPoster = document.createElement("img");
     cardPoster.src = movies[i].image;
-    cardPoster.alt = movies[i].title + "poster";   
-    cardPoster.classList.add("card-poster");       
-    
+    cardPoster.alt = movies[i].title + "poster";
+    cardPoster.classList.add("card-poster");
+
     const cardMeta = document.createElement("div");
     cardMeta.classList.add("card-meta");
 
@@ -511,12 +531,12 @@ for (let i = 0; i < movies.length; i++) {
     cardMeta.appendChild(cardGenre);
     cardMeta.appendChild(cardRating);
 
-    movieCard.appendChild(cardPoster);  
+    movieCard.appendChild(cardPoster);
     movieCard.appendChild(cardTitle);
     movieCard.appendChild(cardMeta);
     movieCard.appendChild(cardDescription);
-    
 
+    // Places each movie card into its correct genre row
     if (movies[i].genre === "action") {
         actionRow.appendChild(movieCard);
     }
@@ -532,15 +552,18 @@ for (let i = 0; i < movies.length; i++) {
     else if (movies[i].genre === "comedy") {
         comedyRow.appendChild(movieCard);
     }
-
 }
 
+
+// Adds each completed genre section to the movie results area
 movieResults.appendChild(actionSection);
 movieResults.appendChild(horrorSection);
 movieResults.appendChild(crimeSection);
 movieResults.appendChild(dramaSection);
 movieResults.appendChild(comedySection);
 
+
+// Gets the movie cards, search box, and filter menus from the page
 const movieCards = document.querySelectorAll(".movie-card");
 const movieSearch = document.getElementById("movie-search");
 const searchForm = document.getElementById("search-form");
@@ -548,7 +571,9 @@ const genreFilter = document.getElementById("genre-filter");
 const ratingFilter = document.getElementById("rating-filter");
 const yearFilter = document.getElementById("year-filter");
 
-searchForm.addEventListener("submit", function (event) {
+
+// Filters the movies when the search form is submitted
+searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
     filterMovies();
 
@@ -557,12 +582,17 @@ searchForm.addEventListener("submit", function (event) {
     });
 });
 
+
+// Updates the displayed movies whenever a search or filter value changes
 movieSearch.addEventListener("input", filterMovies);
 genreFilter.addEventListener("change", filterMovies);
 ratingFilter.addEventListener("change", filterMovies);
 yearFilter.addEventListener("change", filterMovies);
 
+
+// Clears the search box and resets all filters
 const clearFilters = document.getElementById("clear-filters");
+
 clearFilters.addEventListener("click", function() {
     movieSearch.value = "";
     genreFilter.value = "";
@@ -571,13 +601,16 @@ clearFilters.addEventListener("click", function() {
 
     filterMovies();
 });
-        
+
+
+// Checks every movie against the search and selected filters
 function filterMovies() {
     const searchValue = movieSearch.value.toLowerCase();
     const selectedGenre = genreFilter.value;
     const selectedRating = Number(ratingFilter.value);
     const selectedYear = Number(yearFilter.value);
 
+    // Keeps track of how many movies still match the filters
     let visibleMovies = 0;
 
     for (let i = 0; i < movies.length; i++) {
@@ -600,13 +633,13 @@ function filterMovies() {
         }
     }
 
+    // Shows a message if no movies match the current search and filters
     const noResults = document.getElementById("no-results");
 
     if (visibleMovies === 0) {
         noResults.style.display = "block";
     }
-
     else {
         noResults.style.display = "none";
     }
-}   
+}
